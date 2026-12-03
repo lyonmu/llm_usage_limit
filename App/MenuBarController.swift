@@ -44,14 +44,27 @@ final class MenuBarController: NSObject, NSApplicationDelegate, NSPopoverDelegat
         store.start()
     }
 
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        if let window = settings?.window {
+            window.makeKeyAndOrderFront(nil)
+        } else {
+            showUsagePanel()
+        }
+        return false
+    }
+
     @objc private func toggle() {
-        guard let button = statusItem.button else { return }
         if popover.isShown {
             popover.performClose(nil)
         } else {
-            store.showPanel(true)
-            popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
+            showUsagePanel()
         }
+    }
+
+    private func showUsagePanel() {
+        guard !popover.isShown, let button = statusItem.button else { return }
+        store.showPanel(true)
+        popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
     }
 
     func popoverDidClose(_ notification: Notification) {

@@ -124,7 +124,7 @@ struct UsagePanel: View {
 
     private func footer(_ state: UsageFeed) -> some View {
         HStack(spacing: 6) {
-            if state.isLoading {
+            if state.isLoading && state.snapshot != nil {
                 ProgressView().controlSize(.small).accessibilityHidden(true)
                 Text("正在刷新…")
             } else if let updated = state.updatedAt {
