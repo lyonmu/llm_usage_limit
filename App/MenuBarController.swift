@@ -23,6 +23,7 @@ final class MenuBarController: NSObject, NSApplicationDelegate, NSPopoverDelegat
     private var settings: NSWindowController?
     private var openSettingsAfterPopoverCloses = false
     private var promotedForSettings = false
+    private var focusSettingsOnActivation = false
     private var observation: AnyCancellable?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -54,6 +55,12 @@ final class MenuBarController: NSObject, NSApplicationDelegate, NSPopoverDelegat
             showUsagePanel()
         }
         return false
+    }
+
+    func applicationDidBecomeActive(_ notification: Notification) {
+        guard focusSettingsOnActivation else { return }
+        focusSettingsOnActivation = false
+        settings?.window?.makeKeyAndOrderFront(nil)
     }
 
     @objc private func toggle() {
@@ -114,9 +121,19 @@ final class MenuBarController: NSObject, NSApplicationDelegate, NSPopoverDelegat
     private func openSettings() {
         if settings == nil {
             let content = NSHostingController(rootView: SettingsView(store: store))
-            let window = NSWindow(contentViewController: content)
+            let window = NSPanel(
+                contentRect: NSRect(origin: .zero, size: content.view.fittingSize),
+                styleMask: [.titled, .closable, .nonactivatingPanel],
+                backing: .buffered, defer: false
+            )
+            window.contentViewController = content
             window.title = String(localized: "OpenCode 用量设置")
-            window.styleMask = [.titled, .closable]
+            window.hidesOnDeactivate = false
+            window.level = .floating
+            window.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]
+            if #available(macOS 13, *) {
+                window.collectionBehavior.insert(.canJoinAllApplications)
+            }
             window.delegate = self
             window.center()
             settings = NSWindowController(window: window)
@@ -130,17 +147,20 @@ final class MenuBarController: NSObject, NSApplicationDelegate, NSPopoverDelegat
     }
 
     private func presentSettings() {
-        guard let settings else { return }
+        guard let settings, let window = settings.window else { return }
         if NSApp.activationPolicy() == .accessory {
             promotedForSettings = NSApp.setActivationPolicy(.regular)
         }
         settings.showWindow(nil)
+        focusSettingsOnActivation = !NSApp.isActive
         if #available(macOS 14, *) {
             NSApp.activate()
         } else {
             NSApp.activate(ignoringOtherApps: true)
         }
-        settings.window?.makeKeyAndOrderFront(nil)
+        window.makeKeyAndOrderFront(nil)
+        // Activation can finish later. Raise the settings window even if the app is still inactive.
+        window.orderFrontRegardless()
     }
 
     private func installEditMenu() {
@@ -164,6 +184,7 @@ final class MenuBarController: NSObject, NSApplicationDelegate, NSPopoverDelegat
     func windowWillClose(_ notification: Notification) {
         if let window = notification.object as? NSWindow, window === settings?.window {
             settings = nil
+            focusSettingsOnActivation = false
             if promotedForSettings {
                 NSApp.setActivationPolicy(.accessory)
                 promotedForSettings = false
