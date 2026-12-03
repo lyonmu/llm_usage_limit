@@ -11,19 +11,16 @@ struct UsagePanel: View {
             let state = store.feed(store.tab)
             VStack(spacing: 12) {
                 header(at: timeline.date, state: state)
-                Picker("用量视图", selection: Binding(get: { store.tab }, set: store.select)) {
-                    ForEach(UsageTab.allCases, id: \.self) { tab in
-                        Text(tab.title).tag(tab)
-                    }
-                }
-                .pickerStyle(.segmented)
-                .labelsHidden()
+                tabBar
 
                 VStack(spacing: 0) {
                     content(at: timeline.date)
                 }
                 .frame(maxWidth: .infinity)
                 .background(Palette.card, in: RoundedRectangle(cornerRadius: 10))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 10).strokeBorder(Palette.outline)
+                }
 
                 if let failure = state.failure, state.snapshot != nil, !state.isLoading {
                     Text("数据可能已过期。\(failure.message(for: store.tab))")
@@ -37,9 +34,36 @@ struct UsagePanel: View {
                 }
                 footer(state)
             }
+            .foregroundStyle(Palette.text)
             .padding(14)
             .frame(width: 374)
+            .background(Palette.panel)
         }
+    }
+
+    private var tabBar: some View {
+        HStack(spacing: 4) {
+            ForEach(UsageTab.allCases, id: \.self) { tab in
+                let selected = tab == store.tab
+                Button {
+                    store.select(tab)
+                } label: {
+                    Text(tab.title)
+                        .font(.callout.weight(selected ? .semibold : .medium))
+                        .foregroundStyle(selected ? Palette.green : Palette.secondaryText)
+                        .frame(maxWidth: .infinity, minHeight: 28)
+                        .background(selected ? Palette.card : Color.clear,
+                                    in: RoundedRectangle(cornerRadius: 6))
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(selected ? .isSelected : [])
+            }
+        }
+        .padding(3)
+        .background(Palette.tabTrack, in: RoundedRectangle(cornerRadius: 9))
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("用量视图")
     }
 
     private func header(at date: Date, state: UsageFeed) -> some View {
@@ -60,6 +84,7 @@ struct UsagePanel: View {
                 openSettings()
             }
         }
+        .controlSize(.small)
     }
 
     @ViewBuilder
@@ -106,7 +131,7 @@ struct UsagePanel: View {
             Text(text).fixedSize(horizontal: false, vertical: true)
         }
         .font(.callout)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(Palette.secondaryText)
         .padding(16)
         .frame(maxWidth: .infinity, minHeight: 64)
     }
@@ -134,9 +159,10 @@ struct UsagePanel: View {
             Spacer()
             Button("退出") { NSApp.terminate(nil) }
                 .buttonStyle(.borderless)
+                .foregroundStyle(Palette.text)
         }
         .font(.caption)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(Palette.secondaryText)
     }
 }
 
@@ -164,13 +190,13 @@ private struct QuotaRow: View {
                 Spacer(minLength: 5)
                 Text(resetDescription)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Palette.secondaryText)
                     .monospacedDigit()
                     .help(value.resetsAt.formatted(date: .abbreviated, time: .shortened))
             }
             GeometryReader { metrics in
                 ZStack(alignment: .leading) {
-                    Capsule().fill(Color.secondary.opacity(0.18))
+                    Capsule().fill(Palette.tabTrack)
                     Capsule().fill(color)
                         .frame(width: metrics.size.width * CGFloat(value.percent) / 100)
                 }
@@ -213,7 +239,7 @@ private struct ModelCard: View {
                 Text("请求占比")
             }
             .font(.caption)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Palette.secondaryText)
             .padding(.horizontal, 11)
             .padding(.top, 9)
             .padding(.bottom, 3)
@@ -244,7 +270,7 @@ private struct ModelCard: View {
                     .help(name)
                 Text("\(item.requests) 次请求 · \(tokenCount) Token")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Palette.secondaryText)
                     .monospacedDigit()
                     .help(String(localized: "输入与输出合计 \(item.tokens) Token"))
             }

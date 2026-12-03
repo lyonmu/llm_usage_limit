@@ -66,6 +66,7 @@ final class MenuBarController: NSObject, NSApplicationDelegate, NSPopoverDelegat
 
     private func showUsagePanel() {
         guard !popover.isShown, let button = statusItem.button else { return }
+        popover.appearance = NSApp.effectiveAppearance
         store.showPanel(true)
         popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
     }
