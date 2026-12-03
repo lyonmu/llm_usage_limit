@@ -21,9 +21,12 @@ final class MenuBarController: NSObject, NSApplicationDelegate, NSPopoverDelegat
     private let store = UsageStore(client: OpenCodeUsageClient(),
                                    keychain: KeychainStore(service: "io.github.lyonmu.llm-usage-limit"))
     private var settings: NSWindowController?
+    private var openSettingsAfterPopoverCloses = false
+    private var promotedForSettings = false
     private var observation: AnyCancellable?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        installEditMenu()
         statusItem.button?.target = self
         statusItem.button?.action = #selector(toggle)
         statusItem.button?.imagePosition = .imageLeading
@@ -45,8 +48,8 @@ final class MenuBarController: NSObject, NSApplicationDelegate, NSPopoverDelegat
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        if let window = settings?.window {
-            window.makeKeyAndOrderFront(nil)
+        if settings != nil {
+            presentSettings()
         } else {
             showUsagePanel()
         }
@@ -69,6 +72,10 @@ final class MenuBarController: NSObject, NSApplicationDelegate, NSPopoverDelegat
 
     func popoverDidClose(_ notification: Notification) {
         store.showPanel(false)
+        if openSettingsAfterPopoverCloses {
+            openSettingsAfterPopoverCloses = false
+            presentSettings()
+        }
     }
 
     @objc private func clockChanged() {
@@ -103,7 +110,6 @@ final class MenuBarController: NSObject, NSApplicationDelegate, NSPopoverDelegat
     }
 
     private func openSettings(_ focus: CredentialKind?) {
-        popover.performClose(nil)
         if settings == nil {
             let content = NSHostingController(rootView: SettingsView(store: store, focus: focus))
             let window = NSWindow(contentViewController: content)
@@ -113,18 +119,53 @@ final class MenuBarController: NSObject, NSApplicationDelegate, NSPopoverDelegat
             window.center()
             settings = NSWindowController(window: window)
         }
+        if popover.isShown {
+            openSettingsAfterPopoverCloses = true
+            popover.performClose(nil)
+        } else {
+            presentSettings()
+        }
+    }
+
+    private func presentSettings() {
+        guard let settings else { return }
+        if NSApp.activationPolicy() == .accessory {
+            promotedForSettings = NSApp.setActivationPolicy(.regular)
+        }
+        settings.showWindow(nil)
         if #available(macOS 14, *) {
             NSApp.activate()
         } else {
             NSApp.activate(ignoringOtherApps: true)
         }
-        settings?.showWindow(nil)
-        settings?.window?.makeKeyAndOrderFront(nil)
+        settings.window?.makeKeyAndOrderFront(nil)
+    }
+
+    private func installEditMenu() {
+        let mainMenu = NSMenu()
+        let edit = NSMenu(title: String(localized: "编辑"))
+        edit.addItem(withTitle: String(localized: "剪切"), action: #selector(NSText.cut(_:)), keyEquivalent: "x")
+        edit.addItem(withTitle: String(localized: "复制"), action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        edit.addItem(withTitle: String(localized: "粘贴"), action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+        edit.addItem(withTitle: String(localized: "全选"), action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        let appItem = NSMenuItem()
+        let appMenu = NSMenu()
+        appMenu.addItem(withTitle: String(localized: "退出"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appItem.submenu = appMenu
+        mainMenu.addItem(appItem)
+        let editItem = NSMenuItem()
+        editItem.submenu = edit
+        mainMenu.addItem(editItem)
+        NSApp.mainMenu = mainMenu
     }
 
     func windowWillClose(_ notification: Notification) {
         if let window = notification.object as? NSWindow, window === settings?.window {
             settings = nil
+            if promotedForSettings {
+                NSApp.setActivationPolicy(.accessory)
+                promotedForSettings = false
+            }
         }
     }
 }
