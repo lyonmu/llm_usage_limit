@@ -1,0 +1,7 @@
+day,user_name,provider,model,requests,input_tokens,output_tokens
+2026-12-03,"Name, ""Test""",open,alpha,6,21,10
+2026-12-03,Another,open,alpha,2,3,6
+2026-12-03,Another,other,alpha,4,2,3
+2026-12-03,Another,open,beta,4,1,5
+2026-12-03,Another,open,gamma,1,0,0
+2026-12-02,Another,open,older,900,50,50
