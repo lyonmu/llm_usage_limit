@@ -81,22 +81,12 @@
         }
       }
     },
-    "Console 统计 Key": {
+    "OpenCode API Key": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Console 统计 Key"
-          }
-        }
-      }
-    },
-    "OpenCode Go API Key": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OpenCode Go API Key"
+            "value": "OpenCode API Key"
           }
         }
       }
@@ -191,6 +181,16 @@
         }
       }
     },
+    "保存修改": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存修改"
+          }
+        }
+      }
+    },
     "全选": {
       "localizations": {
         "zh-Hans": {
@@ -221,22 +221,22 @@
         }
       }
     },
+    "同一个 Key 用于订阅额度与今日模型。": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同一个 Key 用于订阅额度与今日模型。"
+          }
+        }
+      }
+    },
     "复制": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "复制"
-          }
-        }
-      }
-    },
-    "复用 Go Key": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "复用 Go Key"
           }
         }
       }
@@ -251,12 +251,12 @@
         }
       }
     },
-    "已保存到钥匙串": {
+    "已保存到本机": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已保存到钥匙串"
+            "value": "已保存到本机"
           }
         }
       }
@@ -291,6 +291,16 @@
         }
       }
     },
+    "当前 API Key 缺少用量读取权限（Usage: Read）。": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前 API Key 缺少用量读取权限（Usage: Read）。"
+          }
+        }
+      }
+    },
     "接近上限": {
       "localizations": {
         "zh-Hans": {
@@ -311,16 +321,6 @@
         }
       }
     },
-    "无法访问钥匙串。请检查钥匙串权限或重新配置 Key。": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无法访问钥匙串。请检查钥匙串权限或重新配置 Key。"
-          }
-        }
-      }
-    },
     "无法读取 OpenCode 的响应，请稍后重试。": {
       "localizations": {
         "zh-Hans": {
@@ -331,12 +331,32 @@
         }
       }
     },
+    "无法读取或保存本机 API Key，请检查文件权限。": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取或保存本机 API Key，请检查文件权限。"
+          }
+        }
+      }
+    },
     "无法连接 OpenCode。": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "无法连接 OpenCode。"
+          }
+        }
+      }
+    },
+    "显示 API Key": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示 API Key"
           }
         }
       }
@@ -367,6 +387,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在验证"
+          }
+        }
+      }
+    },
+    "正在验证 API Key，请稍候。": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在验证 API Key，请稍候。"
           }
         }
       }
@@ -651,22 +681,12 @@
         }
       }
     },
-    "配置统计 Key": {
+    "隐藏 API Key": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "配置统计 Key"
-          }
-        }
-      }
-    },
-    "需要用量读取权限（Usage: Read）。": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "需要用量读取权限（Usage: Read）。"
+            "value": "隐藏 API Key"
           }
         }
       }

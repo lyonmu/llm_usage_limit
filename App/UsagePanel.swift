@@ -4,7 +4,7 @@ import UsageCore
 
 struct UsagePanel: View {
     @ObservedObject var store: UsageStore
-    var openSettings: (CredentialKind?) -> Void
+    var openSettings: () -> Void
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 60)) { timeline in
@@ -55,9 +55,9 @@ struct UsagePanel: View {
             PanelIconButton(symbol: "arrow.clockwise", title: String(localized: "立即刷新")) {
                 store.refresh(store.tab)
             }
-            .disabled(!store.canQuery(store.tab) || state.isLoading || isCoolingDown(state, at: date))
+            .disabled(store.apiKey == nil || state.isLoading || isCoolingDown(state, at: date))
             PanelIconButton(symbol: "gearshape", title: String(localized: "设置")) {
-                openSettings(nil)
+                openSettings()
             }
         }
     }
@@ -80,10 +80,10 @@ struct UsagePanel: View {
         case nil:
             if state.isLoading {
                 statusCard(String(localized: "正在刷新…"))
-            } else if let failure = state.failure ?? store.credentialFailure(for: store.tab) {
+            } else if let failure = state.failure ?? store.credentialFailure {
                 statusCard(failure.message(for: store.tab), symbol: "exclamationmark.circle")
                 if settingsAction(for: failure) { configurationButton().padding(.bottom, 14) }
-            } else if !store.canQuery(store.tab) {
+            } else if store.apiKey == nil {
                 statusCard(String(localized: "配置 API Key 后即可查询。"), symbol: "key")
                 configurationButton().padding(.bottom, 14)
             } else {
@@ -93,9 +93,7 @@ struct UsagePanel: View {
     }
 
     private func configurationButton() -> some View {
-        Button(store.tab == .models ? String(localized: "配置统计 Key") : String(localized: "配置 API Key")) {
-            openSettings(store.tab == .models ? .console : .go)
-        }
+        Button("配置 API Key", action: openSettings)
     }
 
     private func statusCard(_ text: String, symbol: String? = nil) -> some View {

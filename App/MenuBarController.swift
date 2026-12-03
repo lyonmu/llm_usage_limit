@@ -19,7 +19,7 @@ final class MenuBarController: NSObject, NSApplicationDelegate, NSPopoverDelegat
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     private let popover = NSPopover()
     private let store = UsageStore(client: OpenCodeUsageClient(),
-                                   keychain: KeychainStore(service: "io.github.lyonmu.llm-usage-limit"))
+                                   credentials: LocalCredentialStore())
     private var settings: NSWindowController?
     private var openSettingsAfterPopoverCloses = false
     private var promotedForSettings = false
@@ -34,7 +34,7 @@ final class MenuBarController: NSObject, NSApplicationDelegate, NSPopoverDelegat
         popover.delegate = self
         popover.contentViewController = NSHostingController(rootView: UsagePanel(
             store: store,
-            openSettings: { [weak self] kind in self?.openSettings(kind) }
+            openSettings: { [weak self] in self?.openSettings() }
         ))
         observation = store.objectWillChange.sink { [weak self] in
             Task { @MainActor in self?.updateStatusItem() }
@@ -85,8 +85,9 @@ final class MenuBarController: NSObject, NSApplicationDelegate, NSPopoverDelegat
     private func updateStatusItem() {
         guard let button = statusItem.button else { return }
         let response = store.feed(.quotas)
-        let issue = response.failure ?? store.credentialFailure(for: .quotas)
-        let symbol = issue == nil && store.canQuery(.quotas) ? "chart.bar.xaxis" : "exclamationmark.circle"
+        let hasKey = store.apiKey != nil
+        let issue = response.failure ?? store.credentialFailure
+        let symbol = issue == nil && hasKey ? "chart.bar.xaxis" : "exclamationmark.circle"
         let image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)
             ?? NSImage(systemSymbolName: "chart.bar", accessibilityDescription: nil)
         image?.isTemplate = true
@@ -99,8 +100,8 @@ final class MenuBarController: NSObject, NSApplicationDelegate, NSPopoverDelegat
             button.title = "\(percent)%"
             label = String(localized: "OpenCode 用量，\(period.title)已用 \(percent)%")
         } else {
-            button.title = store.canQuery(.quotas) ? "—" : ""
-            label = store.canQuery(.quotas)
+            button.title = hasKey ? "—" : ""
+            label = hasKey
                 ? String(localized: "OpenCode 用量，尚无额度数据")
                 : String(localized: "OpenCode 用量，配置 API Key")
         }
@@ -109,9 +110,9 @@ final class MenuBarController: NSObject, NSApplicationDelegate, NSPopoverDelegat
         button.toolTip = description
     }
 
-    private func openSettings(_ focus: CredentialKind?) {
+    private func openSettings() {
         if settings == nil {
-            let content = NSHostingController(rootView: SettingsView(store: store, focus: focus))
+            let content = NSHostingController(rootView: SettingsView(store: store))
             let window = NSWindow(contentViewController: content)
             window.title = String(localized: "OpenCode 用量设置")
             window.styleMask = [.titled, .closable]

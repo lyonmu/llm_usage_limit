@@ -3,7 +3,6 @@ import UsageCore
 
 struct SettingsView: View {
     @ObservedObject var store: UsageStore
-    let focus: CredentialKind?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -30,8 +29,7 @@ struct SettingsView: View {
                 Link("获取 API Key", destination: URL(string: "https://opencode.ai/console")!)
             }
 
-            CredentialEditor(store: store, kind: .go, shouldFocus: focus == .go)
-            CredentialEditor(store: store, kind: .console, shouldFocus: focus == .console)
+            CredentialEditor(store: store)
         }
         .padding(18)
         .frame(width: 446)
@@ -40,49 +38,78 @@ struct SettingsView: View {
 }
 
 private struct CredentialEditor: View {
+    private enum Field: Hashable {
+        case masked, plain
+    }
+
     @ObservedObject var store: UsageStore
-    let kind: CredentialKind
-    let shouldFocus: Bool
-    @State private var candidate = ""
+    @State private var draft: String
+    @State private var revealed = false
     @State private var failure: UsageFailure?
     @State private var showRemoval = false
-    @FocusState private var focused: Bool
+    @FocusState private var focused: Field?
+
+    init(store: UsageStore) {
+        self.store = store
+        _draft = State(initialValue: store.apiKey ?? "")
+    }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 7) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text(kind.title).font(.callout.weight(.semibold))
+                Text("同一个 Key 用于订阅额度与今日模型。")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
                 Spacer()
-                if store.hasCredential(kind) {
-                    Text("已保存到钥匙串").font(.caption).foregroundStyle(.secondary)
+                if store.apiKey != nil {
                     Button("移除", role: .destructive) { showRemoval = true }
                         .buttonStyle(.borderless)
-                        .disabled(store.validating != nil)
-                } else if kind == .console && store.hasCredential(.go) && store.credentialFailure(kind) == nil {
-                    Text("复用 Go Key").font(.caption).foregroundStyle(.secondary)
+                        .disabled(store.isValidating)
                 }
             }
 
-            HStack {
-                SecureField(kind.title, text: $candidate)
-                    .focused($focused)
-                    .onSubmit(validate)
-                    .disabled(store.validating != nil)
-                if store.validating == kind {
+            HStack(spacing: 8) {
+                Group {
+                    if revealed {
+                        TextField("OpenCode API Key", text: $draft)
+                            .focused($focused, equals: .plain)
+                    } else {
+                        SecureField("OpenCode API Key", text: $draft)
+                            .focused($focused, equals: .masked)
+                    }
+                }
+                .textFieldStyle(.roundedBorder)
+                .onSubmit(validate)
+                .disabled(store.isValidating)
+
+                PanelIconButton(
+                    symbol: revealed ? "eye.slash" : "eye",
+                    title: revealed ? String(localized: "隐藏 API Key") : String(localized: "显示 API Key")
+                ) {
+                    revealed.toggle()
+                    focused = revealed ? .plain : .masked
+                }
+
+                if store.isValidating {
                     ProgressView().controlSize(.small).accessibilityLabel("正在验证")
                 }
-                Button("验证并保存", action: validate)
+                Button(store.apiKey == nil ? String(localized: "验证并保存") : String(localized: "保存修改"),
+                       action: validate)
                     .disabled(!canSave)
             }
 
-            if let failure = failure ?? store.credentialFailure(kind) {
-                Text(failure.message(for: kind == .go ? .quotas : .models))
+            if let failure = failure ?? store.credentialFailure {
+                Text(failure.message(for: .quotas))
                     .font(.caption)
                     .foregroundStyle(Palette.red)
                     .fixedSize(horizontal: false, vertical: true)
+            } else if store.apiKey != nil && !canSave && !store.isValidating {
+                Text("已保存到本机")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
         }
-        .onAppear { if shouldFocus { focused = true } }
+        .onAppear { focused = .masked }
         .alert("移除已保存的 API Key？", isPresented: $showRemoval) {
             Button("取消", role: .cancel) {}
             Button("移除", role: .destructive) { remove() }
@@ -90,17 +117,20 @@ private struct CredentialEditor: View {
     }
 
     private var canSave: Bool {
-        store.validating == nil && !candidate.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        let value = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        return !store.isValidating && !value.isEmpty && value != store.apiKey
     }
 
     private func validate() {
         guard canSave else { return }
-        let key = candidate
+        let key = draft
         failure = nil
         Task {
             do {
-                try await store.saveCredential(key, for: kind)
-                candidate = ""
+                try await store.saveCredential(key)
+                draft = store.apiKey ?? ""
+                revealed = false
+                focused = .masked
             } catch {
                 failure = UsageFailure.classify(error)
             }
@@ -109,8 +139,10 @@ private struct CredentialEditor: View {
 
     private func remove() {
         do {
-            try store.removeCredential(kind)
-            candidate = ""
+            try store.removeCredential()
+            draft = ""
+            revealed = false
+            focused = .masked
             failure = nil
         } catch {
             failure = UsageFailure.classify(error)

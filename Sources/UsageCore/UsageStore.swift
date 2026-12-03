@@ -34,16 +34,15 @@ public struct UsageFeed: Equatable, Sendable {
 public final class UsageStore: ObservableObject {
     @Published public private(set) var tab: UsageTab = .quotas
     @Published public private(set) var interval: RefreshInterval
-    @Published public private(set) var validating: CredentialKind?
+    @Published public private(set) var isValidating = false
+    @Published public private(set) var apiKey: String?
+    @Published public private(set) var credentialFailure: UsageFailure?
     @Published private var feeds: [UsageTab: UsageFeed] = [:]
-    @Published private var credentialKinds: Set<CredentialKind> = []
-    @Published private var credentialFailures: [CredentialKind: UsageFailure] = [:]
 
     private let client: any UsageProviding
-    private let keychain: any CredentialStoring
+    private let credentials: any CredentialStoring
     private let defaults: UserDefaults
     private let now: () -> Date
-    private var keys: [CredentialKind: String] = [:]
     private var panelVisible = false
     private var started = false
     private var timer: Task<Void, Never>?
@@ -51,21 +50,18 @@ public final class UsageStore: ObservableObject {
 
     private static let intervalKey = "automaticRequestInterval"
 
-    public init(client: any UsageProviding, keychain: any CredentialStoring,
+    public init(client: any UsageProviding, credentials: any CredentialStoring,
                 defaults: UserDefaults = .standard, now: @escaping () -> Date = { Date() }) {
         self.client = client
-        self.keychain = keychain
+        self.credentials = credentials
         self.defaults = defaults
         self.now = now
         interval = defaults.string(forKey: Self.intervalKey).flatMap(RefreshInterval.init(rawValue:)) ?? .hourly
-        for kind in CredentialKind.allCases {
-            do {
-                keys[kind] = try keychain.read(kind)
-            } catch {
-                credentialFailures[kind] = UsageFailure.classify(error)
-            }
+        do {
+            apiKey = try credentials.read()
+        } catch {
+            credentialFailure = UsageFailure.classify(error)
         }
-        credentialKinds = Set(keys.keys)
     }
 
     public func feed(_ tab: UsageTab) -> UsageFeed {
@@ -80,22 +76,6 @@ public final class UsageStore: ObservableObject {
     public var modelSnapshot: ModelDay? {
         guard case let .models(snapshot) = feed(.models).snapshot else { return nil }
         return snapshot
-    }
-
-    public func hasCredential(_ kind: CredentialKind) -> Bool {
-        credentialKinds.contains(kind)
-    }
-
-    public func credentialFailure(_ kind: CredentialKind) -> UsageFailure? {
-        credentialFailures[kind]
-    }
-
-    public func credentialFailure(for tab: UsageTab) -> UsageFailure? {
-        credentialFailures[credentialKind(for: tab)]
-    }
-
-    public func canQuery(_ tab: UsageTab) -> Bool {
-        hasCredential(credentialKind(for: tab))
     }
 
     public func start() {
@@ -140,64 +120,51 @@ public final class UsageStore: ObservableObject {
         return task
     }
 
-    public func saveCredential(_ rawValue: String, for kind: CredentialKind) async throws {
-        guard validating == nil else { return }
+    public func saveCredential(_ rawValue: String) async throws {
+        guard !isValidating else { throw UsageFailure.validationInProgress }
         let value = rawValue.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !value.isEmpty else { throw UsageFailure.invalidKey }
-        validating = kind
-        defer { validating = nil }
+        isValidating = true
+        defer { isValidating = false }
 
         let startedAt = now()
-        let tab: UsageTab = kind == .go ? .quotas : .models
-        let snapshot = try await Self.fetch(client, tab: tab, key: value, at: startedAt)
+        async let quota = Self.fetchResult(client, tab: .quotas, key: value, at: startedAt)
+        async let models = Self.fetchResult(client, tab: .models, key: value, at: startedAt)
+        let (quotaResult, modelResult) = await (quota, models)
         try Task.checkCancellation()
-        try keychain.write(value, for: kind)
-        let tabs = affectedTabs(by: kind)
-        keys[kind] = value
-        credentialFailures[kind] = nil
-        credentialKinds = Set(keys.keys)
-        for affected in tabs { reset(affected) }
-        updateFeed(tab) {
-            $0.lastAttemptAt = startedAt
-            $0.snapshot = snapshot
-            $0.updatedAt = now()
+        if case let .failure(failure) = quotaResult, case .failure = modelResult {
+            throw failure
+        }
+
+        try credentials.write(value)
+        apiKey = value
+        credentialFailure = nil
+        for tab in UsageTab.allCases { reset(tab) }
+        let completedAt = now()
+        for (tab, result) in [(UsageTab.quotas, quotaResult), (.models, modelResult)] {
+            updateFeed(tab) { $0.lastAttemptAt = startedAt }
+            applyResult(result, tab: tab, at: completedAt)
         }
         tick()
     }
 
-    public func removeCredential(_ kind: CredentialKind) throws {
-        guard validating == nil else { return }
-        try keychain.remove(kind)
-        let tabs = affectedTabs(by: kind)
-        keys[kind] = nil
-        credentialFailures[kind] = nil
-        credentialKinds = Set(keys.keys)
-        for tab in tabs { reset(tab) }
+    public func removeCredential() throws {
+        guard !isValidating else { throw UsageFailure.validationInProgress }
+        try credentials.remove()
+        apiKey = nil
+        credentialFailure = nil
+        for tab in UsageTab.allCases { reset(tab) }
         tick()
     }
 
     func automaticDue(for tab: UsageTab) -> Date? {
         let state = feed(tab)
-        guard canQuery(tab), !state.isLoading, state.failure?.blocksAutomaticRequests != true,
+        guard apiKey != nil, !state.isLoading, state.failure?.blocksAutomaticRequests != true,
               tab == .quotas || (panelVisible && self.tab == .models)
         else { return nil }
 
         let due = state.lastAttemptAt?.addingTimeInterval(interval.seconds) ?? .distantPast
         return max(due, retryAt(for: tab) ?? .distantPast)
-    }
-
-    private func credentialKind(for tab: UsageTab) -> CredentialKind {
-        if tab == .models && (hasCredential(.console) || credentialFailures[.console] != nil) {
-            return .console
-        }
-        return .go
-    }
-
-    private func affectedTabs(by kind: CredentialKind) -> [UsageTab] {
-        switch kind {
-        case .console: [.models]
-        case .go: credentialKind(for: .models) == .go ? [.quotas, .models] : [.quotas]
-        }
     }
 
     private func retryAt(for tab: UsageTab) -> Date? {
@@ -207,36 +174,40 @@ public final class UsageStore: ObservableObject {
 
     private func request(_ tab: UsageTab, at date: Date) -> Task<Void, Never>? {
         if let task = pending[tab]?.task { return task }
-        guard let key = keys[credentialKind(for: tab)] else { return nil }
+        guard let key = apiKey else { return nil }
         let id = UUID()
         updateFeed(tab) {
             $0.lastAttemptAt = date
             $0.isLoading = true
         }
         let task = Task { [weak self, client] in
-            do {
-                let snapshot = try await Self.fetch(client, tab: tab, key: key, at: date)
-                self?.finish(tab, id: id, result: .success(snapshot))
-            } catch {
-                self?.finish(tab, id: id, result: .failure(UsageFailure.classify(error)))
-            }
+            let result = await Self.fetchResult(client, tab: tab, key: key, at: date)
+            self?.finish(tab, id: id, result: result)
         }
         pending[tab] = (id, task)
         return task
     }
 
-    private static func fetch(_ client: any UsageProviding, tab: UsageTab,
-                              key: String, at date: Date) async throws -> UsageFeed.Snapshot {
-        switch tab {
-        case .quotas: .quotas(try await client.quotas(key: key))
-        case .models: .models(try await client.models(key: key, day: UTCDay.label(at: date)))
+    private static func fetchResult(_ client: any UsageProviding, tab: UsageTab,
+                                    key: String, at date: Date) async -> Result<UsageFeed.Snapshot, UsageFailure> {
+        do {
+            switch tab {
+            case .quotas: return .success(.quotas(try await client.quotas(key: key)))
+            case .models: return .success(.models(try await client.models(key: key, day: UTCDay.label(at: date))))
+            }
+        } catch {
+            return .failure(UsageFailure.classify(error))
         }
     }
 
     private func finish(_ tab: UsageTab, id: UUID, result: Result<UsageFeed.Snapshot, UsageFailure>) {
         guard pending[tab]?.id == id else { return }
         pending[tab] = nil
-        let date = now()
+        applyResult(result, tab: tab, at: now())
+        tick()
+    }
+
+    private func applyResult(_ result: Result<UsageFeed.Snapshot, UsageFailure>, tab: UsageTab, at date: Date) {
         updateFeed(tab) {
             $0.isLoading = false
             switch result {
@@ -248,7 +219,6 @@ public final class UsageStore: ObservableObject {
                 $0.failure = failure
             }
         }
-        tick()
     }
 
     private func discardOldModels(at date: Date) {

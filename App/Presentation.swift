@@ -25,15 +25,6 @@ extension UsageTab {
     }
 }
 
-extension CredentialKind {
-    var title: String {
-        switch self {
-        case .go: String(localized: "OpenCode Go API Key")
-        case .console: String(localized: "Console 统计 Key")
-        }
-    }
-}
-
 extension RefreshInterval {
     var title: String {
         switch self {
@@ -61,7 +52,7 @@ extension UsageFailure {
             String(localized: "API Key 无效或已过期，请检查配置。")
         case .forbidden:
             tab == .models
-                ? String(localized: "需要用量读取权限（Usage: Read）。")
+                ? String(localized: "当前 API Key 缺少用量读取权限（Usage: Read）。")
                 : String(localized: "此 Key 无权查询订阅额度，请检查 Go 订阅资格。")
         case let .rateLimited(retryAt):
             if let retryAt, retryAt > Date() {
@@ -81,8 +72,10 @@ extension UsageFailure {
             String(localized: "OpenCode 返回 HTTP \(code)。")
         case .network:
             String(localized: "无法连接 OpenCode。")
-        case .keychain:
-            String(localized: "无法访问钥匙串。请检查钥匙串权限或重新配置 Key。")
+        case .credentialStorage:
+            String(localized: "无法读取或保存本机 API Key，请检查文件权限。")
+        case .validationInProgress:
+            String(localized: "正在验证 API Key，请稍候。")
         }
     }
 }

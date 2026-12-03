@@ -9,11 +9,12 @@ public enum UsageFailure: Error, Equatable, Sendable {
     case timeout
     case http(Int)
     case network
-    case keychain(Int32)
+    case credentialStorage
+    case validationInProgress
 
     public var blocksAutomaticRequests: Bool {
         switch self {
-        case .invalidKey, .forbidden, .keychain: true
+        case .invalidKey, .forbidden, .credentialStorage: true
         default: false
         }
     }

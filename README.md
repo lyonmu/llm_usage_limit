@@ -22,16 +22,15 @@ make build
 2. 如果系统提示无法验证开发者，在 macOS 12 打开「系统偏好设置 → 安全性与隐私 → 通用」，在 macOS 13 或更新版本打开「系统设置 → 隐私与安全性」。点「仍要打开」并按提示确认。受组织策略管理的 Mac 可能限制手动放行。 [Apple 首次打开说明](https://support.apple.com/zh-cn/102445)
 3. 点击顶部菜单栏的用量图标。打开「设置」或使用面板上的配置入口输入 API Key。
 
-升级时先退出旧版，再替换「应用程序」中的 App。新版本可能需要重新放行或允许访问原有钥匙串条目。
+升级时先退出旧版，再替换「应用程序」中的 App。新版本可能需要重新放行。
 
 ## 配置 API Key
 
-| 设置项 | 用途 |
-| --- | --- |
-| OpenCode Go API Key | 查询 5 小时、每周和每月订阅额度 |
-| Console 统计 Key | 查询工作区今日模型用量。可复用具备权限的 Go Key；也可单独配置带 `Usage: Read` 的所有者、管理员或服务账号 Key |
+在设置中输入一个 **OpenCode API Key**，点击「验证并保存」。订阅额度和今日模型共用这个 Key，各自要求 Go 订阅资格或 Console 的 `Usage: Read` 权限。只有一个接口可用时，另一个标签会显示权限提示，可用的标签继续使用。 [OpenCode Go 用量接口](https://opencode.ai/docs/console/go/#usage) · [Console 用量导出权限](https://opencode.ai/docs/console/api/usage-export/#authentication)
 
-在设置中点击「验证并保存」。验证成功后，Key 保存到本机钥匙串。若模型页提示需要读取权限，可以设置独立的统计 Key。 [OpenCode Go 用量接口](https://opencode.ai/docs/console/go/#usage) · [Console 用量导出权限](https://opencode.ai/docs/console/api/usage-export/#authentication)
+字段默认隐藏 Key，点击眼睛图标可查看明文。可直接编辑并点「保存修改」，也可移除已保存的 Key。至少一个接口验证成功后才替换原 Key。
+
+Key 以当前账户专用权限保存在 `~/Library/Application Support/OpenCodeUsage/api-key`（本地未加密文件）。从使用钥匙串的旧版本升级后，需要重新输入一次 Key。
 
 ## 开发与测试
 
