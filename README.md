@@ -6,6 +6,18 @@
 - **今日模型**显示工作区当天请求数最高的 3 个模型，以及它们的请求数、输入与输出 Token 合计和请求占比。占比以当天工作区全部模型请求为分母，统计日按 UTC 划分，在北京时间 08:00 切换。
 - **自动请求间隔**可选每小时、每天或每周，默认每小时。订阅额度在后台更新，模型用量在标签可见时更新。也可以手动刷新当前标签。
 
+## 软件截图
+
+截图中的用量为示例数据。
+
+| 订阅额度 | 今日模型 |
+| --- | --- |
+| <img src="docs/screenshots/subscription.png" alt="订阅额度面板，显示 5 小时、每周和每月的已用比例与重置倒计时" width="374"> | <img src="docs/screenshots/models.png" alt="今日模型面板，显示请求量排名前三的模型及占比" width="374"> |
+
+**设置**
+
+<img src="docs/screenshots/settings.png" alt="设置窗口，显示自动请求间隔和隐藏的示例 API Key" width="446">
+
 ## 构建 DMG
 
 在 Apple Silicon Mac 上安装并选中具备 Swift 6 的完整 Xcode，然后在仓库根目录运行。
