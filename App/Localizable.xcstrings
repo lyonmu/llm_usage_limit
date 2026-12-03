@@ -1,0 +1,636 @@
+{
+  "sourceLanguage": "zh-Hans",
+  "strings": {
+    "%lld 分钟后重置": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 分钟后重置"
+          }
+        }
+      }
+    },
+    "%lld 天 %lld 小时后重置": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 天 %lld 小时后重置"
+          }
+        }
+      }
+    },
+    "%lld 小时 %lld 分钟后重置": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 小时 %lld 分钟后重置"
+          }
+        }
+      }
+    },
+    "%lld 次请求 · %@ Token": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 次请求 · %@ Token"
+          }
+        }
+      }
+    },
+    "1 分钟内重置": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 分钟内重置"
+          }
+        }
+      }
+    },
+    "5 小时窗口": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 小时窗口"
+          }
+        }
+      }
+    },
+    "API Key": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API Key"
+          }
+        }
+      }
+    },
+    "API Key 无效或已过期，请检查配置。": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API Key 无效或已过期，请检查配置。"
+          }
+        }
+      }
+    },
+    "Console 统计 Key": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Console 统计 Key"
+          }
+        }
+      }
+    },
+    "OpenCode Go API Key": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenCode Go API Key"
+          }
+        }
+      }
+    },
+    "OpenCode 用量": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenCode 用量"
+          }
+        }
+      }
+    },
+    "OpenCode 用量设置": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenCode 用量设置"
+          }
+        }
+      }
+    },
+    "OpenCode 用量，%@已用 %lld%%": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenCode 用量，%@已用 %lld%%"
+          }
+        }
+      }
+    },
+    "OpenCode 用量，尚无额度数据": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenCode 用量，尚无额度数据"
+          }
+        }
+      }
+    },
+    "OpenCode 用量，配置 API Key": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenCode 用量，配置 API Key"
+          }
+        }
+      }
+    },
+    "OpenCode 返回 HTTP %lld。": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenCode 返回 HTTP %lld。"
+          }
+        }
+      }
+    },
+    "今日尚未刷新": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日尚未刷新"
+          }
+        }
+      }
+    },
+    "今日暂无模型用量": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日暂无模型用量"
+          }
+        }
+      }
+    },
+    "今日模型": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日模型"
+          }
+        }
+      }
+    },
+    "取消": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
+          }
+        }
+      }
+    },
+    "复用 Go Key": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复用 Go Key"
+          }
+        }
+      }
+    },
+    "工作区 · UTC 日": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "工作区 · UTC 日"
+          }
+        }
+      }
+    },
+    "已保存到钥匙串": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存到钥匙串"
+          }
+        }
+      }
+    },
+    "已用 %lld%%": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已用 %lld%%"
+          }
+        }
+      }
+    },
+    "已达上限": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已达上限"
+          }
+        }
+      }
+    },
+    "应用于订阅额度与今日模型。选择后立即生效，也可在面板手动刷新。": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用于订阅额度与今日模型。选择后立即生效，也可在面板手动刷新。"
+          }
+        }
+      }
+    },
+    "接近上限": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接近上限"
+          }
+        }
+      }
+    },
+    "数据可能已过期。%@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数据可能已过期。%@"
+          }
+        }
+      }
+    },
+    "无法访问钥匙串。请检查钥匙串权限或重新配置 Key。": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法访问钥匙串。请检查钥匙串权限或重新配置 Key。"
+          }
+        }
+      }
+    },
+    "无法读取 OpenCode 的响应，请稍后重试。": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取 OpenCode 的响应，请稍后重试。"
+          }
+        }
+      }
+    },
+    "无法连接 OpenCode。": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法连接 OpenCode。"
+          }
+        }
+      }
+    },
+    "最近更新 %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近更新 %@"
+          }
+        }
+      }
+    },
+    "正在刷新…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在刷新…"
+          }
+        }
+      }
+    },
+    "正在验证": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在验证"
+          }
+        }
+      }
+    },
+    "此 Key 无权查询订阅额度，请检查 Go 订阅资格。": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 Key 无权查询订阅额度，请检查 Go 订阅资格。"
+          }
+        }
+      }
+    },
+    "每周": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每周"
+          }
+        }
+      }
+    },
+    "每周额度": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每周额度"
+          }
+        }
+      }
+    },
+    "每天": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每天"
+          }
+        }
+      }
+    },
+    "每小时": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每小时"
+          }
+        }
+      }
+    },
+    "每月额度": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每月额度"
+          }
+        }
+      }
+    },
+    "用量服务暂时不可用。": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用量服务暂时不可用。"
+          }
+        }
+      }
+    },
+    "用量视图": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用量视图"
+          }
+        }
+      }
+    },
+    "移除": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除"
+          }
+        }
+      }
+    },
+    "移除已保存的 API Key？": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除已保存的 API Key？"
+          }
+        }
+      }
+    },
+    "立即刷新": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "立即刷新"
+          }
+        }
+      }
+    },
+    "等待更新": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待更新"
+          }
+        }
+      }
+    },
+    "统计日 %@。下次切日 %@（本地时间）。": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "统计日 %@。下次切日 %@（本地时间）。"
+          }
+        }
+      }
+    },
+    "网络连接不可用。": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "网络连接不可用。"
+          }
+        }
+      }
+    },
+    "自动请求间隔": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动请求间隔"
+          }
+        }
+      }
+    },
+    "获取 API Key": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "获取 API Key"
+          }
+        }
+      }
+    },
+    "订阅额度": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "订阅额度"
+          }
+        }
+      }
+    },
+    "设置": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置"
+          }
+        }
+      }
+    },
+    "请求占比": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请求占比"
+          }
+        }
+      }
+    },
+    "请求超时。": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请求超时。"
+          }
+        }
+      }
+    },
+    "请求过于频繁，请在 %@ 后重试。": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请求过于频繁，请在 %@ 后重试。"
+          }
+        }
+      }
+    },
+    "请求过于频繁，请稍后重试。": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请求过于频繁，请稍后重试。"
+          }
+        }
+      }
+    },
+    "输入与输出合计 %lld Token": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入与输出合计 %lld Token"
+          }
+        }
+      }
+    },
+    "退出": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出"
+          }
+        }
+      }
+    },
+    "配置 API Key": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配置 API Key"
+          }
+        }
+      }
+    },
+    "配置 API Key 后即可查询。": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配置 API Key 后即可查询。"
+          }
+        }
+      }
+    },
+    "配置统计 Key": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配置统计 Key"
+          }
+        }
+      }
+    },
+    "需要用量读取权限（Usage: Read）。": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要用量读取权限（Usage: Read）。"
+          }
+        }
+      }
+    },
+    "验证并保存": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "验证并保存"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

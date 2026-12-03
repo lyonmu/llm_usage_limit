@@ -1,0 +1,223 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		41C300010000000000000001 /* MenuBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41C300020000000000000001 /* MenuBarController.swift */; };
+		41C300010000000000000002 /* UsagePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41C300020000000000000002 /* UsagePanel.swift */; };
+		41C300010000000000000003 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41C300020000000000000003 /* SettingsView.swift */; };
+		41C300010000000000000004 /* Presentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41C300020000000000000004 /* Presentation.swift */; };
+		41C300010000000000000005 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 41C300020000000000000005 /* Assets.xcassets */; };
+		41C300010000000000000006 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 41C300020000000000000006 /* Localizable.xcstrings */; };
+		41C300010000000000000007 /* UsageCore in Frameworks */ = {isa = PBXBuildFile; productRef = 41C3000A0000000000000002 /* UsageCore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		41C300020000000000000001 /* MenuBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarController.swift; sourceTree = "<group>"; };
+		41C300020000000000000002 /* UsagePanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsagePanel.swift; sourceTree = "<group>"; };
+		41C300020000000000000003 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		41C300020000000000000004 /* Presentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Presentation.swift; sourceTree = "<group>"; };
+		41C300020000000000000005 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		41C300020000000000000006 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		41C300020000000000000007 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		41C300020000000000000008 /* OpenCodeUsage.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = OpenCodeUsage.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		41C300030000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				41C300030000000000000002 /* App */,
+				41C300030000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		41C300030000000000000002 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				41C300020000000000000001 /* MenuBarController.swift */,
+				41C300020000000000000002 /* UsagePanel.swift */,
+				41C300020000000000000003 /* SettingsView.swift */,
+				41C300020000000000000004 /* Presentation.swift */,
+				41C300020000000000000005 /* Assets.xcassets */,
+				41C300020000000000000006 /* Localizable.xcstrings */,
+				41C300020000000000000007 /* Info.plist */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		41C300030000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (41C300020000000000000008 /* OpenCodeUsage.app */,);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		41C300040000000000000001 /* OpenCodeUsage */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 41C300080000000000000002 /* Target configurations */;
+			buildPhases = (
+				41C300050000000000000001 /* Sources */,
+				41C300050000000000000002 /* Frameworks */,
+				41C300050000000000000003 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = OpenCodeUsage;
+			packageProductDependencies = (41C3000A0000000000000002 /* UsageCore */,);
+			productName = OpenCodeUsage;
+			productReference = 41C300020000000000000008 /* OpenCodeUsage.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		41C300060000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = { LastUpgradeCheck = 2702; };
+			buildConfigurationList = 41C300080000000000000001 /* Project configurations */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = ("zh-Hans", Base);
+			mainGroup = 41C300030000000000000001;
+			packageReferences = (41C3000A0000000000000001 /* Local UsageCore */,);
+			productRefGroup = 41C300030000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (41C300040000000000000001 /* OpenCodeUsage */,);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		41C300050000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				41C300010000000000000001 /* MenuBarController.swift in Sources */,
+				41C300010000000000000002 /* UsagePanel.swift in Sources */,
+				41C300010000000000000003 /* SettingsView.swift in Sources */,
+				41C300010000000000000004 /* Presentation.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		41C300050000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (41C300010000000000000007 /* UsageCore in Frameworks */,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXResourcesBuildPhase section */
+		41C300050000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				41C300010000000000000005 /* Assets.xcassets in Resources */,
+				41C300010000000000000006 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		41C300070000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				SDKROOT = macosx;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		41C300070000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				ONLY_ACTIVE_ARCH = NO;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		41C300070000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.lyonmu.llm-usage-limit";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		41C300070000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.lyonmu.llm-usage-limit";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		41C300080000000000000001 /* Project configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (41C300070000000000000001 /* Debug */, 41C300070000000000000002 /* Release */,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		41C300080000000000000002 /* Target configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (41C300070000000000000003 /* Debug */, 41C300070000000000000004 /* Release */,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		41C3000A0000000000000001 /* Local UsageCore */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ".";
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		41C3000A0000000000000002 /* UsageCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 41C3000A0000000000000001 /* Local UsageCore */;
+			productName = UsageCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 41C300060000000000000001 /* Project object */;
+}
