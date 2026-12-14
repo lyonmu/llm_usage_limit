@@ -34,6 +34,7 @@ public struct UsageFeed: Equatable, Sendable {
 public final class UsageStore: ObservableObject {
     @Published public private(set) var tab: UsageTab = .quotas
     @Published public private(set) var interval: RefreshInterval
+    @Published public private(set) var menuBarPeriod: QuotaPeriod
     @Published public private(set) var isValidating = false
     @Published public private(set) var apiKey: String?
     @Published public private(set) var credentialFailure: UsageFailure?
@@ -49,6 +50,7 @@ public final class UsageStore: ObservableObject {
     private var pending: [UsageTab: (id: UUID, task: Task<Void, Never>)] = [:]
 
     private static let intervalKey = "automaticRequestInterval"
+    private static let menuBarPeriodKey = "menuBarQuotaPeriod"
 
     public init(client: any UsageProviding, credentials: any CredentialStoring,
                 defaults: UserDefaults = .standard, now: @escaping () -> Date = { Date() }) {
@@ -57,6 +59,7 @@ public final class UsageStore: ObservableObject {
         self.defaults = defaults
         self.now = now
         interval = defaults.string(forKey: Self.intervalKey).flatMap(RefreshInterval.init(rawValue:)) ?? .hourly
+        menuBarPeriod = defaults.string(forKey: Self.menuBarPeriodKey).flatMap(QuotaPeriod.init(rawValue:)) ?? .rolling
         do {
             apiKey = try credentials.read()
         } catch {
@@ -97,6 +100,11 @@ public final class UsageStore: ObservableObject {
         self.interval = interval
         defaults.set(interval.rawValue, forKey: Self.intervalKey)
         tick()
+    }
+
+    public func setMenuBarPeriod(_ period: QuotaPeriod) {
+        menuBarPeriod = period
+        defaults.set(period.rawValue, forKey: Self.menuBarPeriodKey)
     }
 
     public func tick() {

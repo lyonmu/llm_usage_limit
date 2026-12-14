@@ -27,6 +27,28 @@ final class UsageStoreTests: XCTestCase {
     }
 
     @MainActor
+    func testMenuBarPeriodDefaultsToRollingPersistsAndIgnoresInvalidValue() async throws {
+        let client = try TestClient()
+        let keys = MemoryCredentials("go")
+        let defaults = try makeDefaults()
+        let store = UsageStore(client: client, credentials: keys, defaults: defaults)
+        XCTAssertEqual(store.menuBarPeriod, .rolling)
+
+        store.setMenuBarPeriod(.monthly)
+        XCTAssertEqual(store.menuBarPeriod, .monthly)
+        let reopened = UsageStore(client: client, credentials: keys, defaults: defaults)
+        XCTAssertEqual(reopened.menuBarPeriod, .monthly)
+        // 纯展示设置，不应触发任何请求
+        let calls = await client.calls
+        XCTAssertTrue(calls.isEmpty)
+
+        let invalid = try makeDefaults()
+        invalid.set("yearly", forKey: "menuBarQuotaPeriod")
+        let fallback = UsageStore(client: client, credentials: keys, defaults: invalid)
+        XCTAssertEqual(fallback.menuBarPeriod, .rolling)
+    }
+
+    @MainActor
     func testModelQueriesOnlyWhenVisibleAndDropsPreviousUTCDay() async throws {
         let clock = TestClock()
         let client = try TestClient()
