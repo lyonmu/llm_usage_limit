@@ -25,6 +25,18 @@ final class MenuBarController: NSObject, NSApplicationDelegate, NSPopoverDelegat
     private var promotedForSettings = false
     private var focusSettingsOnActivation = false
     private var observation: AnyCancellable?
+    private var appliedStatus: StatusInputs?
+    private lazy var chartImage = Self.templateImage("chart.bar.xaxis") ?? Self.templateImage("chart.bar")
+    private lazy var warningImage = Self.templateImage("exclamationmark.circle") ?? Self.templateImage("chart.bar")
+
+    /// 菜单栏标题、图标和提示所依赖的全部输入。
+    private struct StatusInputs: Equatable {
+        var hasKey: Bool
+        var issue: UsageFailure?
+        var waitingForRetry: Bool
+        var period: QuotaPeriod
+        var percent: Int?
+    }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         installEditMenu()
@@ -95,16 +107,22 @@ final class MenuBarController: NSObject, NSApplicationDelegate, NSPopoverDelegat
         let response = store.feed(.quotas)
         let hasKey = store.apiKey != nil
         let issue = response.failure ?? store.credentialFailure
-        let symbol = issue == nil && hasKey ? "chart.bar.xaxis" : "exclamationmark.circle"
-        let image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)
-            ?? NSImage(systemSymbolName: "chart.bar", accessibilityDescription: nil)
-        image?.isTemplate = true
-        button.image = image
+        let period = store.menuBarPeriod
+        var percent: Int?
+        if case let .quotas(snapshot) = response.snapshot { percent = snapshot[period].percent }
+        var waitingForRetry = false
+        if case let .rateLimited(retryAt) = issue, let retryAt { waitingForRetry = retryAt > Date() }
+
+        // 每次 store 发布都会走到这里，输入未变时跳过文案拼接和 AppKit 赋值。
+        let inputs = StatusInputs(hasKey: hasKey, issue: issue, waitingForRetry: waitingForRetry,
+                                  period: period, percent: percent)
+        guard inputs != appliedStatus else { return }
+        appliedStatus = inputs
+
+        button.image = issue == nil && hasKey ? chartImage : warningImage
 
         let label: String
-        if let snapshot = store.quotaSnapshot {
-            let period = store.menuBarPeriod
-            let percent = snapshot[period].percent
+        if let percent {
             button.title = "\(period.shortLabel) \(percent)%"
             label = String(localized: "OpenCode 用量，\(period.title)已用 \(percent)%")
         } else {
@@ -116,6 +134,12 @@ final class MenuBarController: NSObject, NSApplicationDelegate, NSPopoverDelegat
         let description = issue.map { label + "。 " + $0.message(for: .quotas) } ?? label
         button.setAccessibilityLabel(description)
         button.toolTip = description
+    }
+
+    private static func templateImage(_ name: String) -> NSImage? {
+        let image = NSImage(systemSymbolName: name, accessibilityDescription: nil)
+        image?.isTemplate = true
+        return image
     }
 
     private func openSettings() {
