@@ -48,6 +48,15 @@ extension QuotaPeriod {
         case .monthly: String(localized: "每月额度")
         }
     }
+
+    /// 菜单栏标题使用的紧凑周期标识。
+    var shortLabel: String {
+        switch self {
+        case .rolling: "5h"
+        case .weekly: "1w"
+        case .monthly: "1m"
+        }
+    }
 }
 
 extension UsageFailure {

@@ -103,9 +103,9 @@ final class MenuBarController: NSObject, NSApplicationDelegate, NSPopoverDelegat
 
         let label: String
         if let snapshot = store.quotaSnapshot {
-            let period = snapshot.highest
+            let period = store.menuBarPeriod
             let percent = snapshot[period].percent
-            button.title = "\(percent)%"
+            button.title = "\(period.shortLabel) \(percent)%"
             label = String(localized: "OpenCode 用量，\(period.title)已用 \(percent)%")
         } else {
             button.title = hasKey ? "—" : ""
