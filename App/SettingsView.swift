@@ -7,6 +7,23 @@ struct SettingsView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 8) {
+                Label("菜单栏显示", systemImage: "gauge")
+                    .font(.headline)
+                Text("选择菜单栏百分比取自哪一档额度。选择后立即生效。")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Picker("菜单栏显示", selection: Binding(get: { store.menuBarPeriod }, set: store.setMenuBarPeriod)) {
+                    ForEach(QuotaPeriod.allCases, id: \.self) { period in
+                        Text(period.title).tag(period)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+            }
+
+            Divider()
+
+            VStack(alignment: .leading, spacing: 8) {
                 Label("自动请求间隔", systemImage: "clock.arrow.circlepath")
                     .font(.headline)
                 Text("应用于订阅额度与今日模型。选择后立即生效，也可在面板手动刷新。")

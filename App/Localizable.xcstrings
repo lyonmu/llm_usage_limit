@@ -581,6 +581,16 @@
         }
       }
     },
+    "菜单栏显示": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "菜单栏显示"
+          }
+        }
+      }
+    },
     "订阅额度": {
       "localizations": {
         "zh-Hans": {
@@ -657,6 +667,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "退出"
+          }
+        }
+      }
+    },
+    "选择菜单栏百分比取自哪一档额度。选择后立即生效。": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择菜单栏百分比取自哪一档额度。选择后立即生效。"
           }
         }
       }
