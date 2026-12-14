@@ -93,11 +93,11 @@ public struct ModelDay: Equatable, Sendable {
 }
 
 public enum UTCDay {
-    private static var calendar: Calendar {
+    private static let calendar: Calendar = {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(secondsFromGMT: 0)!
         return calendar
-    }
+    }()
 
     public static func label(at date: Date) -> String {
         let parts = calendar.dateComponents([.year, .month, .day], from: date)
