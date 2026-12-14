@@ -3,12 +3,11 @@ import XCTest
 @testable import UsageCore
 
 final class DecodingTests: XCTestCase {
-    func testQuotaReadsBothISO8601FormatsAndChoosesFirstHighest() throws {
+    func testQuotaReadsBothISO8601Formats() throws {
         let quota = try QuotaSnapshot.decode(fixture("quota.json"))
         XCTAssertEqual(quota.rolling.percent, 0)
         XCTAssertEqual(quota.weekly.percent, 100)
         XCTAssertTrue(quota.weekly.reachedLimit)
-        XCTAssertEqual(quota.highest, .weekly)
         XCTAssertEqual(quota.rolling.resetsAt.timeIntervalSince1970.truncatingRemainder(dividingBy: 1), 0.125)
     }
 

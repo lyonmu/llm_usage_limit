@@ -30,12 +30,6 @@ public struct QuotaSnapshot: Decodable, Equatable, Sendable {
         }
     }
 
-    public var highest: QuotaPeriod {
-        QuotaPeriod.allCases.reduce(.rolling) { best, next in
-            self[next].percent > self[best].percent ? next : best
-        }
-    }
-
     static func decode(_ data: Data) throws -> Self {
         struct Response: Decodable {
             let usage: QuotaSnapshot
